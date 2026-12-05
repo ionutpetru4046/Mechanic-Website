@@ -31,6 +31,18 @@
     background var(--transition);
 }
 
+.services__card--link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.services__card--link:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 4px;
+}
+
 .services__card:hover {
   background: var(--color-surface-elevated);
   border-color: rgba(197, 161, 91, 0.5);

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import API from '../../api/api';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/authContext';
 import styles from './AuthForm.module.css';
 
@@ -8,6 +8,7 @@ const Register = () => {
   const [form, setForm] = useState({ name: '', email: '', password: '' });
   const [error, setError] = useState('');
   const navigate = useNavigate();
+  const location = useLocation();
   const { login } = useAuth();
 
   const handleChange = (e) => {
@@ -17,6 +18,7 @@ const Register = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+
     try {
       const res = await API.post('/auth/register', form);
       const { token, ...user } = res.data;
@@ -26,11 +28,20 @@ const Register = () => {
       }
 
       login(user, token);
-      navigate('/dashboard', { replace: true });
+
+      const destination = location.state?.from;
+
+      navigate(
+        destination
+          ? `${destination.pathname}${destination.search || ''}${destination.hash || ''}`
+          : '/dashboard',
+        { replace: true },
+      );
     } catch (err) {
-      // eslint-disable-next-line no-console
       console.error('Registration error:', err);
-      setError(err.response?.data?.message || err.message || 'Registration failed');
+      setError(
+        err.response?.data?.message || err.message || 'Registration failed',
+      );
     }
   };
 

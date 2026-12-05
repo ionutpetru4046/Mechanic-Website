@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import API from '../../api/api';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/authContext';
 import styles from './AuthForm.module.css';
 
@@ -9,6 +9,7 @@ const Login = () => {
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -17,6 +18,7 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+
     try {
       const res = await API.post('/auth/login', form);
       const { token, ...user } = res.data;
@@ -28,13 +30,20 @@ const Login = () => {
       login(user, token);
 
       const role = user.role?.toLowerCase() || 'user';
+
       if (role === 'admin') {
         navigate('/admin', { replace: true });
       } else {
-        navigate('/dashboard', { replace: true });
+        const destination = location.state?.from;
+
+        navigate(
+          destination
+            ? `${destination.pathname}${destination.search || ''}${destination.hash || ''}`
+            : '/dashboard',
+          { replace: true },
+        );
       }
     } catch (err) {
-      // eslint-disable-next-line no-console
       console.error('Login error:', err);
       setError(err.response?.data?.message || err.message || 'Login failed');
     }

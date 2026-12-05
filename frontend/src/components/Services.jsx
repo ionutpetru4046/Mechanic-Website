@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './Services.css';
 
 import oilImg from '../assets/oil-change.jpg';
@@ -19,6 +20,7 @@ const services = [
     title: 'Brake Repair',
     description: 'Inspection, repair and replacement with quality parts.',
     image: brakeImg,
+    link: '/services/brake-repairs',
   },
   {
     title: 'Engine Diagnostics',
@@ -59,22 +61,39 @@ function Services() {
         </p>
 
         <div className="services__grid">
-          {services.map((service) => (
-            <article className="services__card" key={service.title}>
-              <div className="services__imageWrap">
-                <img
-                  src={service.image}
-                  alt=""
-                  className="services__image"
-                  loading="lazy"
-                />
-              </div>
-              <div className="services__body">
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-              </div>
-            </article>
-          ))}
+          {services.map((service) => {
+            const cardContent = (
+              <>
+                <div className="services__imageWrap">
+                  <img
+                    src={service.image}
+                    alt=""
+                    className="services__image"
+                    loading="lazy"
+                  />
+                </div>
+
+                <div className="services__body">
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                </div>
+              </>
+            );
+
+            return service.link ? (
+              <Link
+                to={service.link}
+                className="services__card services__card--link"
+                key={service.title}
+              >
+                {cardContent}
+              </Link>
+            ) : (
+              <article className="services__card" key={service.title}>
+                {cardContent}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

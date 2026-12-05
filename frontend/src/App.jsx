@@ -18,6 +18,8 @@ import MyBookings from './pages/MyBookings';
 import Profile from './pages/Profile';
 
 import PrivateRoute from './routes/PrivateRoute';
+import ServiceDetails from './pages/ServiceDetails';
+import ScrollToTop from './components/ScrollToTop';
 
 // Admin-specific imports
 import AdminDashboard from './pages/admin/AdminDashboard';
@@ -45,6 +47,7 @@ function App() {
 
   return (
     <>
+      <ScrollToTop />
       {!hideNavFooter && <Navbar />}
 
       <Routes>
@@ -52,6 +55,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/services" element={<Services />} />
+        <Route path="/services/:slug" element={<ServiceDetails />} />
         <Route path="/testimonials" element={<Testimonials />} />
         <Route path="/contact" element={<Contact />} />
 
