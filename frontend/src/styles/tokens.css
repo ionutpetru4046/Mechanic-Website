@@ -1,35 +1,55 @@
+
 :root {
+  /* Typography */
   --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
 
-  --color-bg: #f4f6f9;
-  --color-surface: #ffffff;
-  --color-surface-elevated: #ffffff;
-  --color-border: #e2e8f0;
-  --color-text: #0f172a;
-  --color-text-muted: #64748b;
-  --color-primary: #ea580c;
-  --color-primary-hover: #c2410c;
-  --color-primary-soft: rgba(234, 88, 12, 0.12);
-  --color-accent: #0369a1;
-  --color-accent-soft: rgba(3, 105, 161, 0.1);
-  --color-dark: #0f172a;
-  --color-dark-soft: #1e293b;
-  --color-success: #059669;
-  --color-error: #dc2626;
+  /* Premium automotive palette */
+  --color-bg: #11110f;
+  --color-surface: #1b1b18;
+  --color-surface-elevated: #242420;
+  --color-border: #383832;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --color-text: #f5f3ed;
+  --color-text-muted: #aaa79d;
+  --color-text-secondary: #858278;
+
+  /* Metallic gold */
+  --color-primary: #c5a15b;
+  --color-primary-hover: #dfbd78;
+  --color-primary-light: #e5d2a5;
+  --color-primary-dark: #92713a;
+  --color-primary-soft: rgba(197, 161, 91, 0.13);
+
+  /* Secondary accent */
+  --color-accent: #d6c18f;
+  --color-accent-soft: rgba(214, 193, 143, 0.12);
+
+  /* Dark surfaces */
+  --color-dark: #10100e;
+  --color-dark-soft: #20201c;
+
+  /* Status colors */
+  --color-success: #55a982;
+  --color-error: #d66b65;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
   --radius-full: 9999px;
 
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 16px 48px rgba(15, 23, 42, 0.12);
-  --shadow-glow: 0 8px 32px rgba(234, 88, 12, 0.25);
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.18);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.24);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.32);
+  --shadow-glow: 0 8px 28px rgba(197, 161, 91, 0.16);
 
-  --nav-height: 72px;
-  --section-py: clamp(4rem, 8vw, 6rem);
+  /* Layout */
+  --nav-height: 76px;
+  --section-py: clamp(4rem, 8vw, 6.5rem);
   --container-max: 1200px;
+
+  /* Motion */
   --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }

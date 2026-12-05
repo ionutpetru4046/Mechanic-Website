@@ -1,156 +1,204 @@
+
 .about {
-  --modern-bg: linear-gradient(120deg, var(--color-bg, #f8fafc) 70%, var(--color-accent, #ffe3e9) 100%);
-  background: var(--modern-bg);
-  min-height: 100vh;
-  padding: 5rem 0 3rem 0;
+  background: var(--color-bg);
+  padding: var(--section-py) clamp(1.25rem, 4vw, 2rem);
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: center;
 }
 
 .about__title,
 .about .section-title {
+  margin: 0 0 1.25rem;
+  color: var(--color-text);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
   text-align: center;
-  font-size: clamp(2.3rem, 4vw, 3rem);
-  font-weight: 900;
-  letter-spacing: -0.04em;
-  margin-bottom: 1.2rem;
-  color: var(--color-primary);
-  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background: none;
+  -webkit-text-fill-color: currentColor;
 }
 
 .about__intro {
-  text-align: center;
-  margin: 0 auto 3.2rem auto;
-  max-width: 600px;
-  font-size: 1.25rem;
+  max-width: 650px;
+  margin: 0 auto 3.5rem;
+  padding: 0 1rem;
   color: var(--color-text-muted);
-  background: rgba(255,255,255,0.66);
-  border-radius: 1rem;
-  padding: 1.1rem 2rem 1.1rem 2rem;
-  box-shadow: 0 2px 18px 0 rgba(96,97,207,0.08);
-  line-height: 1.8;
+  font-size: 1.1rem;
   font-weight: 400;
+  line-height: 1.8;
+  text-align: center;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .about__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 2rem 2.2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 1.5rem;
   margin-bottom: 3rem;
   align-items: stretch;
 }
 
 .about__card {
-  padding: 2.65rem 2rem 2.2rem 2rem;
-  background: rgba(252, 253, 255, 0.88);
-  backdrop-filter: blur(9px) saturate(160%);
-  border: 1.5px solid var(--color-primary-soft, #e3f0ff);
-  border-radius: 1.5rem;
-  box-shadow: 0 6px 28px 0 rgba(50, 85, 200, 0.11), 0 2px 12px 0 rgba(45, 65, 120, 0.07);
-  transition: 
-    box-shadow .22s cubic-bezier(.4,0,.2,1), 
-    transform .18s cubic-bezier(.4,0,.2,1),
-    border-color .19s cubic-bezier(.4,0,.2,1);
   position: relative;
   overflow: hidden;
-}
-
-.about__card::before {
-  content: '';
-  display: block;
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  opacity: 0.12;
-  pointer-events: none;
-  background: linear-gradient(120deg, var(--color-primary-light, #dbeafe) 15%, transparent 80%);
-  transition: opacity .22s cubic-bezier(.4,0,.2,1);
+  padding: 2.25rem 2rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    background var(--transition),
+    box-shadow var(--transition);
 }
 
 .about__card:hover {
-  box-shadow: 0 14px 36px 0 rgba(50,85,200,0.15), 0 5px 18px 0 rgba(30,40,90,0.13);
-  transform: translateY(-10px) scale(1.025);
-  border-color: var(--color-primary, #5479f7);
+  background: var(--color-surface-elevated);
+  border-color: rgba(197, 161, 91, 0.55);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
 }
 
 .about__card h3,
 .about__team h3 {
   display: flex;
   align-items: center;
-  gap: 1.05rem;
-  font-size: 1.33rem;
-  font-weight: 900;
-  margin: 0 0 1.15rem;
-  color: var(--color-primary-dark, #172042);
-  letter-spacing: -0.01em;
-  background: none;
-  text-shadow: 0 2px 16px rgba(90,120,255,0.04);
+  gap: 0.9rem;
+  margin: 0 0 1.25rem;
+  color: var(--color-text);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
 }
 
 .about__icon {
-  color: var(--color-accent, #ff8aaa);
-  background: var(--color-primary-light, #e0e7ff);
-  border-radius: 50%;
-  padding: 0.30rem;
+  flex-shrink: 0;
+  padding: 0.4rem;
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+  border: 1px solid rgba(197, 161, 91, 0.18);
+  border-radius: var(--radius-md);
   font-size: 2.1rem;
-  box-shadow: 0 2px 12px 0 rgba(80,110,255,0.10);
-  filter: drop-shadow(0 2px 8px rgba(120,70,240,0.10));
+  filter: none;
+  box-shadow: none;
 }
 
 .about__card p,
 .about__team p {
   margin: 0;
-  color: var(--color-text-secondary, #5e6880);
-  line-height: 1.85;
-  font-size: 1.11rem;
-  font-weight: 450;
-  letter-spacing: -0.003em;
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: 0;
 }
 
 .about__list {
   margin: 0;
-  padding-left: 1.75rem;
-  color: var(--color-text-secondary, #5e6880);
-  background: rgba(255,255,255,0.35);
-  border-radius: 0.66rem;
-  font-size: 1.11rem;
-  line-height: 1.7;
-  list-style: disc inside;
+  padding: 0;
+  color: var(--color-text-muted);
+  background: transparent;
+  border-radius: 0;
+  font-size: 1rem;
+  line-height: 1.8;
+  list-style: none;
 }
 
 .about__list li {
-  margin: 0.22rem 0 0.22rem 0;
-  font-size: 1.075rem;
-  font-weight: 450;
+  position: relative;
+  margin: 0.7rem 0;
+  padding-left: 1.4rem;
+  color: var(--color-text-muted);
+  font-size: 0.98rem;
+  font-weight: 400;
+  line-height: 1.65;
   letter-spacing: 0;
-  transition: color 0.15s cubic-bezier(.4,0,.2,1);
+  transition: color var(--transition);
+}
+
+.about__list li::before {
+  content: '';
+  position: absolute;
+  top: 0.7em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--color-primary);
+  border-radius: 50%;
 }
 
 .about__list li::marker {
   color: var(--color-primary);
 }
 
+.about__list li:hover {
+  color: var(--color-text);
+}
+
 .about__team {
-  padding: 2.8rem 2.2rem 2.3rem 2.2rem;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2.5rem;
   text-align: center;
   background: linear-gradient(
-    110deg,
-    var(--color-primary-soft, #e3f0ff) 0%,
-    var(--color-accent-soft, #ffe3e9) 70%,
-    #fff 100%
+    135deg,
+    var(--color-surface) 0%,
+    var(--color-surface-elevated) 100%
   );
-  border-radius: 1.5rem;
-  box-shadow: 0 8px 32px 0 rgba(93, 123, 255, 0.14);
-  border: 1.5px solid var(--color-accent, #ffdde2);
-  max-width: 670px;
-  margin: 0 auto;
+  border: 1px solid rgba(197, 161, 91, 0.3);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .about__team h3 {
   justify-content: center;
-  color: var(--color-primary-dark, #1b263b);
-  font-weight: 900;
+  margin-bottom: 1rem;
+  color: var(--color-primary-light);
+}
+
+@media (max-width: 768px) {
+  .about {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  .about__intro {
+    margin-bottom: 2.5rem;
+    font-size: 1rem;
+  }
+
+  .about__grid {
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .about__card {
+    padding: 1.75rem 1.5rem;
+  }
+
+  .about__team {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .about__title,
+  .about .section-title {
+    font-size: 2rem;
+  }
+
+  .about__card h3,
+  .about__team h3 {
+    font-size: 1.15rem;
+  }
+
+  .about__team {
+    padding: 1.75rem 1.25rem;
+  }
 }
