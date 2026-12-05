@@ -202,3 +202,14 @@
     padding: 1.75rem 1.25rem;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .about__card,
+  .about__list li {
+    transition: none;
+  }
+
+  .about__card:hover {
+    transform: none;
+  }
+}

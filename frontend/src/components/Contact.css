@@ -1,4 +1,3 @@
-
 .contact {
   position: relative;
   overflow: hidden;
@@ -18,11 +17,11 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-areas:
-    "eyebrow eyebrow"
-    "heading heading"
-    "subtitle subtitle"
-    "info info"
-    "form map";
+    'eyebrow eyebrow'
+    'heading heading'
+    'subtitle subtitle'
+    'info info'
+    'form map';
   gap: 20px 30px;
   align-items: stretch;
 }
@@ -150,7 +149,7 @@
 }
 
 .contact-form-title::after {
-  content: "";
+  content: '';
   display: block;
   width: 44px;
   height: 2px;
@@ -276,7 +275,7 @@
   grid-area: map;
   position: relative;
   min-width: 0;
-  min-height: 100%;
+  min-height: 480px;
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
@@ -310,12 +309,12 @@
   .contact-page {
     grid-template-columns: 1fr;
     grid-template-areas:
-      "eyebrow"
-      "heading"
-      "subtitle"
-      "info"
-      "form"
-      "map";
+      'eyebrow'
+      'heading'
+      'subtitle'
+      'info'
+      'form'
+      'map';
   }
 
   .contact-info {
@@ -384,4 +383,10 @@
     animation: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+.contact-input:focus-visible,
+.contact-textarea:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 2px;
 }

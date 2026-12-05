@@ -78,6 +78,7 @@ function Testimonials() {
               />
               <div
                 className="testimonials__stars"
+                role="img"
                 aria-label={`${item.rating} out of 5 stars`}
               >
                 {renderStars(item.rating)}

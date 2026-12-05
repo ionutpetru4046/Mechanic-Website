@@ -37,7 +37,8 @@ const services = [
   },
   {
     title: 'NCT Repairs',
-    description: 'Fast fixes so your car passes inspection first time.',
+    description:
+      'Repairs and preparation to help get your car ready for its NCT test.',
     image: nctImg,
   },
   {

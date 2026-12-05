@@ -7,14 +7,22 @@ function Contact() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
-  const [status, setStatus] = useState({ success: '', error: '', loading: false });
+  const [status, setStatus] = useState({
+    success: '',
+    error: '',
+    loading: false,
+  });
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     setStatus({ success: '', error: '', loading: true });
 
     if (!name.trim() || !email.trim() || !message.trim()) {
-      setStatus({ success: '', error: 'Please fill in every field.', loading: false });
+      setStatus({
+        success: '',
+        error: 'Please fill in every field.',
+        loading: false,
+      });
       return;
     }
 
@@ -32,7 +40,10 @@ function Contact() {
     } catch (err) {
       setStatus({
         success: '',
-        error: err.response?.data?.message || err.message || 'Failed to send your message.',
+        error:
+          err.response?.data?.message ||
+          err.message ||
+          'Failed to send your message.',
         loading: false,
       });
       console.error('Contact submit error:', err);
@@ -80,8 +91,20 @@ function Contact() {
         <div className="contact-grid">
           <form className="contact-form" onSubmit={handleSubmit}>
             <h3 className="contact-form-title">Send us a message</h3>
-            {status.error && <div className="contact-alert contact-alert--error">{status.error}</div>}
-            {status.success && <div className="contact-alert contact-alert--success">{status.success}</div>}
+            {status.error && (
+              <div className="contact-alert contact-alert--error" role="alert">
+                {status.error}
+              </div>
+            )}
+
+            {status.success && (
+              <div
+                className="contact-alert contact-alert--success"
+                role="status"
+              >
+                {status.success}
+              </div>
+            )}
 
             <label className="contact-field">
               Name
@@ -91,6 +114,7 @@ function Contact() {
                 onChange={(e) => setName(e.target.value)}
                 className="contact-input"
                 placeholder="Your name"
+                autoComplete="name"
                 required
               />
             </label>
@@ -103,6 +127,7 @@ function Contact() {
                 onChange={(e) => setEmail(e.target.value)}
                 className="contact-input"
                 placeholder="you@example.com"
+                autoComplete="email"
                 required
               />
             </label>
@@ -119,7 +144,11 @@ function Contact() {
               />
             </label>
 
-            <button type="submit" className="contact-submit" disabled={status.loading}>
+            <button
+              type="submit"
+              className="contact-submit"
+              disabled={status.loading}
+            >
               {status.loading ? 'Sending...' : 'Send Message'}
             </button>
           </form>
@@ -128,7 +157,7 @@ function Contact() {
         <div className="map-container">
           <iframe
             title="Expert Automotive location"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2381.6908427504144!2d-6.267493084165074!3d53.34410367997859!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48670e9c013e2fb5%3A0xa00c7a9973178d0!2sDublin!5e0!3m2!1sen!2sie!4v1717583644813!5m2!1sen!2sie"
+            src="https://www.google.com/maps?q=59B+Dorset+Street+Lower,+Phibsborough,+Dublin+1,+D01+C5R3,+Ireland&output=embed"
             width="100%"
             height="400"
             style={{ border: 0 }}

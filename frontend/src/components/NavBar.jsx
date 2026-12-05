@@ -65,6 +65,7 @@ function NavBar() {
         </RouterLink>
 
         <ul
+          id="primary-navigation"
           className={`navbar__links ${isMenuOpen ? 'navbar__links--open' : ''}`}
         >
           {isHome ? (
@@ -193,7 +194,8 @@ function NavBar() {
           type="button"
           className={`navbar__toggle ${isMenuOpen ? 'navbar__toggle--open' : ''}`}
           onClick={toggleMenu}
-          aria-label="Toggle menu"
+          aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-controls="primary-navigation"
           aria-expanded={isMenuOpen}
         >
           <span />
