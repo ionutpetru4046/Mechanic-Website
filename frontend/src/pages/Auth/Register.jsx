@@ -31,12 +31,21 @@ const Register = () => {
 
       const destination = location.state?.from;
 
-      navigate(
-        destination
-          ? `${destination.pathname}${destination.search || ''}${destination.hash || ''}`
-          : '/dashboard',
-        { replace: true },
-      );
+      if (destination) {
+        navigate(
+          {
+            pathname: destination.pathname,
+            search: destination.search || '',
+            hash: destination.hash || '',
+          },
+          {
+            replace: true,
+            state: destination.state || null,
+          },
+        );
+      } else {
+        navigate('/dashboard', { replace: true });
+      }
     } catch (err) {
       console.error('Registration error:', err);
       setError(

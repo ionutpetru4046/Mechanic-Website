@@ -5,6 +5,7 @@ import styles from './AdminBookings.module.css';
 
 const STATUS_OPTIONS = [
   { value: '', label: 'All statuses' },
+  { value: 'pending', label: 'Pending' },
   { value: 'confirmed', label: 'Confirmed' },
   { value: 'completed', label: 'Completed' },
   { value: 'cancelled', label: 'Cancelled' },

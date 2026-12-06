@@ -1,6 +1,6 @@
 /* eslint-disable prettier/prettier */
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import API from '../api/api';
 import styles from './BookingForm.module.css';
 
@@ -15,7 +15,14 @@ const SERVICE_OPTIONS = [
 ];
 
 function BookingForm() {
-  const [service, setService] = useState('');
+  const location = useLocation();
+
+  const [service, setService] = useState(() => {
+    const selectedService = location.state?.selectedService;
+
+    return SERVICE_OPTIONS.includes(selectedService) ? selectedService : '';
+  });
+
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
   const [notes, setNotes] = useState('');

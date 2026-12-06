@@ -1,5 +1,5 @@
 import express from 'express';
-import protect from '../middleware/protect.js';
+import authenticate from '../middleware/authenticate.js';
 import {
   getUserProfile,
   updateUserProfile,
@@ -8,8 +8,9 @@ import {
 const router = express.Router();
 
 // GET /api/users/profile
-router.get('/profile', protect, getUserProfile);
+router.get('/profile', authenticate, getUserProfile);
+
 // PUT /api/users/profile
-router.put('/profile', protect, updateUserProfile);
+router.put('/profile', authenticate, updateUserProfile);
 
 export default router;

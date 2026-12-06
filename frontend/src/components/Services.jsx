@@ -15,6 +15,7 @@ const services = [
     description:
       'Premium oil and filters to keep your engine running smoothly.',
     image: oilImg,
+    link: '/services/oil-change',
   },
   {
     title: 'Brake Repair',
@@ -26,27 +27,32 @@ const services = [
     title: 'Engine Diagnostics',
     description: 'Advanced tools to find and fix issues accurately.',
     image: engineImg,
+    link: '/services/engine-diagnostics',
   },
   {
     title: 'Wheel Alignment',
     description: 'Precise alignment for safer, smoother driving.',
     image: wheelImg,
+    link: '/services/wheel-alignment',
   },
   {
     title: 'AC & Heating',
     description: 'Stay comfortable year-round with expert HVAC service.',
     image: acImg,
+    link: '/services/ac-repair',
   },
   {
     title: 'NCT Repairs',
     description:
       'Repairs and preparation to help get your car ready for its NCT test.',
     image: nctImg,
+    link: '/services/nct-preparation',
   },
   {
     title: 'Tyres',
     description: 'Supply and fit quality tyres at competitive prices.',
     image: tyresImg,
+    link: '/services/tyre-services',
   },
 ];
 

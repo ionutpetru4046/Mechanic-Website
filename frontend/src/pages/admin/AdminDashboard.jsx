@@ -1,6 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { LogOut, BookOpen, CheckCircle, Clock, AlertCircle, Wrench, BarChart3, Users } from 'lucide-react';
+import {
+  LogOut,
+  BookOpen,
+  CheckCircle,
+  Clock,
+  Wrench,
+  CalendarDays,
+  ArrowRight,
+} from 'lucide-react';
 import { useAuth } from '../../context/authContext';
 import API from '../../api/api';
 import styles from './AdminDashboard.module.css';
@@ -28,10 +36,15 @@ const AdminDashboard = () => {
         const today = new Date().toDateString();
 
         const todayBookings = bookings.filter(
-          (b) => new Date(b.date).toDateString() === today
+          (b) => new Date(b.date).toDateString() === today,
         );
-        const pendingBookings = bookings.filter((b) => b.status === 'pending');
-        const completedBookings = bookings.filter((b) => b.status === 'completed');
+        const pendingBookings = bookings.filter(
+          (b) => b.status?.toLowerCase() === 'pending',
+        );
+
+        const completedBookings = bookings.filter(
+          (b) => b.status?.toLowerCase() === 'completed',
+        );
 
         setStats({
           totalBookings: bookings.length,
@@ -56,7 +69,7 @@ const AdminDashboard = () => {
   };
 
   const getStatusColor = (status) => {
-    switch (status) {
+    switch (status?.toLowerCase()) {
       case 'completed':
         return 'status-completed';
       case 'confirmed':
@@ -87,15 +100,9 @@ const AdminDashboard = () => {
   if (loading) {
     return (
       <div className={styles.adminDashboard}>
-        <div style={{ textAlign: 'center', padding: '4rem 2rem' }}>
-          <div style={{
-            fontSize: '3rem',
-            marginBottom: '1rem',
-            animation: 'spin 2s linear infinite',
-          }}>
-            ⚙️
-          </div>
-          <p style={{ color: '#94a3b8', fontSize: '1.1rem' }}>Loading admin dashboard...</p>
+        <div className={styles.loadingState}>
+          <div className={styles.loadingSpinner} />
+          <p>Loading dashboard...</p>
         </div>
       </div>
     );
@@ -103,89 +110,129 @@ const AdminDashboard = () => {
 
   return (
     <div className={styles.adminDashboard}>
-      {/* Header */}
-      <div className={styles.header}>
+      {/* Dashboard Header */}
+      <header className={styles.header}>
         <div className={styles.headerContent}>
-          <h1 className={styles.headerTitle}>Admin Dashboard</h1>
+          <div className={styles.eyebrow}>
+            <span className={styles.eyebrowLine} />
+            EXPERT AUTOMOTIVE · ADMINISTRATION
+          </div>
+
+          <h1 className={styles.headerTitle}>Workshop Overview</h1>
+
           <p className={styles.headerSubtitle}>
-            Welcome back, {user?.name}! Here's your service overview
+            Welcome back, {user?.name || 'Admin'}. Here&apos;s what&apos;s
+            happening at your workshop.
           </p>
+          <div className={styles.headerMeta}>
+            <span className={styles.dateLabel}>
+              <CalendarDays size={15} />
+              {new Date().toLocaleDateString('en-IE', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+              })}
+            </span>
+
+            <span className={styles.pendingNotice}>
+              <span className={styles.pendingDot} />
+              {stats.pendingBookings} bookings awaiting confirmation
+            </span>
+          </div>
         </div>
+
         <div className={styles.headerActions}>
+          <Link to="/admin/bookings" className={styles.headerLink}>
+            <CalendarDays size={17} />
+            View Bookings
+            <ArrowRight size={16} />
+          </Link>
+
           <button
             onClick={handleLogout}
             className={styles.logoutButton}
             type="button"
           >
-            <LogOut size={18} />
+            <LogOut size={17} />
             Sign Out
           </button>
         </div>
-      </div>
+      </header>
 
       {/* Stats Grid */}
-      <div className={styles.statsGrid}>
-        <div className={styles.statCard}>
-          <div className={styles.statIcon}>
-            <BookOpen size={28} />
+      {/* Statistics */}
+      <section className={styles.statsGrid} aria-label="Booking statistics">
+        <article className={styles.statCard}>
+          <div className={styles.statTop}>
+            <span className={styles.statLabel}>Total Bookings</span>
+            <span className={styles.statIcon}>
+              <BookOpen size={20} />
+            </span>
           </div>
-          <div className={styles.statContent}>
-            <h3 className={styles.statNumber}>{stats.totalBookings}</h3>
-            <p className={styles.statLabel}>Total Bookings</p>
-          </div>
-        </div>
+          <h2 className={styles.statNumber}>{stats.totalBookings}</h2>
+          <p className={styles.statDescription}>All workshop bookings</p>
+        </article>
 
-        <div className={`${styles.statCard} ${styles.pending}`}>
-          <div className={styles.statIcon}>
-            <Clock size={28} />
+        <article className={`${styles.statCard} ${styles.pending}`}>
+          <div className={styles.statTop}>
+            <span className={styles.statLabel}>Today&apos;s Jobs</span>
+            <span className={styles.statIcon}>
+              <CalendarDays size={20} />
+            </span>
           </div>
-          <div className={styles.statContent}>
-            <h3 className={styles.statNumber}>{stats.todayBookings}</h3>
-            <p className={styles.statLabel}>Today's Jobs</p>
-          </div>
-        </div>
+          <h2 className={styles.statNumber}>{stats.todayBookings}</h2>
+          <p className={styles.statDescription}>Scheduled for today</p>
+        </article>
 
-        <div className={`${styles.statCard} ${styles.warning}`}>
-          <div className={styles.statIcon}>
-            <AlertCircle size={28} />
+        <article className={`${styles.statCard} ${styles.warning}`}>
+          <div className={styles.statTop}>
+            <span className={styles.statLabel}>Pending</span>
+            <span className={styles.statIcon}>
+              <Clock size={20} />
+            </span>
           </div>
-          <div className={styles.statContent}>
-            <h3 className={styles.statNumber}>{stats.pendingBookings}</h3>
-            <p className={styles.statLabel}>Pending</p>
-          </div>
-        </div>
+          <h2 className={styles.statNumber}>{stats.pendingBookings}</h2>
+          <p className={styles.statDescription}>Awaiting confirmation</p>
+        </article>
 
-        <div className={`${styles.statCard} ${styles.success}`}>
-          <div className={styles.statIcon}>
-            <CheckCircle size={28} />
+        <article className={`${styles.statCard} ${styles.success}`}>
+          <div className={styles.statTop}>
+            <span className={styles.statLabel}>Completed</span>
+            <span className={styles.statIcon}>
+              <CheckCircle size={20} />
+            </span>
           </div>
-          <div className={styles.statContent}>
-            <h3 className={styles.statNumber}>{stats.completedBookings}</h3>
-            <p className={styles.statLabel}>Completed</p>
-          </div>
-        </div>
-      </div>
+          <h2 className={styles.statNumber}>{stats.completedBookings}</h2>
+          <p className={styles.statDescription}>Successfully completed</p>
+        </article>
+      </section>
 
-      {/* Main Content Grid */}
-      <div className={styles.contentGrid}>
-        {/* Recent Bookings */}
+      {/* Main Content */}
+      <section className={styles.contentGrid}>
         <div className={styles.section}>
           <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>Recent Bookings</h2>
+            <div>
+              <span className={styles.sectionEyebrow}>WORKSHOP ACTIVITY</span>
+              <h2 className={styles.sectionTitle}>Recent Bookings</h2>
+            </div>
+
             <Link to="/admin/bookings" className={styles.viewAllLink}>
-              View All →
+              View All
+              <ArrowRight size={16} />
             </Link>
           </div>
 
           {recentBookings.length > 0 ? (
-            <div>
+            <div className={styles.tableWrapper}>
               <div className={styles.tableHeader}>
-                <div>Customer Name</div>
+                <div>Customer</div>
                 <div>Service</div>
                 <div>Date</div>
                 <div>Time</div>
                 <div>Status</div>
               </div>
+
               {recentBookings.map((booking) => {
                 const bookingStatus = booking.status || 'Pending';
                 const normalizedStatus = bookingStatus.toLowerCase();
@@ -197,17 +244,25 @@ const AdminDashboard = () => {
                         {booking.user?.name || booking.user?.email || 'N/A'}
                       </span>
                     </div>
+
                     <div className={styles.tableCell}>
-                      <span className={styles.service}>{booking.service || 'General'}</span>
+                      <span className={styles.service}>
+                        {booking.service || 'General'}
+                      </span>
                     </div>
+
                     <div className={styles.tableCell}>
                       {formatDate(booking.date)}
                     </div>
+
                     <div className={styles.tableCell}>
                       {formatTime(booking.time)}
                     </div>
+
                     <div className={styles.tableCell}>
-                      <span className={`${styles.statusBadge} ${styles[getStatusColor(normalizedStatus)]}`}>
+                      <span
+                        className={`${styles.statusBadge} ${styles[getStatusColor(normalizedStatus)]}`}
+                      >
                         {bookingStatus}
                       </span>
                     </div>
@@ -217,53 +272,48 @@ const AdminDashboard = () => {
             </div>
           ) : (
             <div className={styles.emptyState}>
-              <div className={styles.emptyStateIcon}>📋</div>
-              <p>No bookings yet</p>
+              <BookOpen size={30} />
+              <h3>No bookings yet</h3>
+              <p>New customer bookings will appear here.</p>
             </div>
           )}
         </div>
 
-        {/* Quick Actions */}
         <div className={styles.section}>
           <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>Quick Actions</h2>
+            <div>
+              <span className={styles.sectionEyebrow}>MANAGEMENT</span>
+              <h2 className={styles.sectionTitle}>Quick Actions</h2>
+            </div>
           </div>
 
           <div className={styles.quickActionsGrid}>
             <Link to="/admin/bookings" className={styles.actionButton}>
-              <span className={styles.actionIcon}>📅</span>
-              <span>All Bookings</span>
+              <span className={styles.actionIcon}>
+                <CalendarDays size={21} />
+              </span>
+              <span>
+                <strong>All Bookings</strong>
+                <small>Manage workshop appointments</small>
+              </span>
+              <ArrowRight size={17} />
             </Link>
 
             <Link to="/book-now" className={styles.actionButton}>
-              <span className={styles.actionIcon}>➕</span>
-              <span>New Booking</span>
+              <span className={styles.actionIcon}>
+                <Wrench size={21} />
+              </span>
+              <span>
+                <strong>New Booking</strong>
+                <small>Create a new appointment</small>
+              </span>
+              <ArrowRight size={17} />
             </Link>
-
-            <button className={styles.actionButton} type="button">
-              <span className={styles.actionIcon}>👥</span>
-              <span>Customers</span>
-            </button>
-
-            <button className={styles.actionButton} type="button">
-              <span className={styles.actionIcon}>📊</span>
-              <span>Reports</span>
-            </button>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Bottom Action Buttons */}
-      <div className={styles.actionButtonsRow}>
-        <Link to="/admin/bookings" className={styles.primaryActionButton}>
-          <BarChart3 size={20} />
-          Manage All Bookings
-        </Link>
-        <Link to="/book-now" className={styles.secondaryActionButton}>
-          <Wrench size={20} />
-          Create New Booking
-        </Link>
-      </div>
     </div>
   );
 };
