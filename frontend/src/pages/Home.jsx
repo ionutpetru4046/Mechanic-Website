@@ -4,6 +4,7 @@ import { Element, scroller } from 'react-scroll';
 import About from '../components/About';
 import Services from '../components/Services';
 import Testimonials from '../components/Testimonials';
+import FAQSection from '../components/FAQSection';
 import Contact from '../components/Contact';
 import styles from './Home.module.css';
 
@@ -97,6 +98,9 @@ function Home() {
       </Element>
       <Element name="testimonials">
         <Testimonials />
+      </Element>
+      <Element name="faq">
+        <FAQSection />
       </Element>
       <Element name="contact">
         <Contact />

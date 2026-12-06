@@ -6,6 +6,7 @@ import Home from './pages/Home';
 import About from './components/About';
 import Services from './components/Services';
 import Testimonials from './components/Testimonials';
+import FAQ from './pages/FAQ';
 import Contact from './components/Contact';
 
 import Login from './pages/Auth/Login';
@@ -27,6 +28,9 @@ import AdminBookings from './pages/admin/AdminBookings';
 import AdminRoute from './routes/AdminRoute';
 
 import NotFound from './components/NotFound';
+import PrivacyPolicy from './pages/legal/PrivacyPolicy';
+import TermsOfService from './pages/legal/TermsOfService';
+import CookiePolicy from './pages/legal/CookiePolicy';
 
 import './index.css';
 
@@ -41,6 +45,7 @@ function App() {
     '/book-now',
     '/my-bookings',
     '/admin',
+    '/admin/bookings',
   ];
 
   const hideNavFooter = NO_NAV_FOOTER_ROUTES.includes(location.pathname);
@@ -57,7 +62,11 @@ function App() {
         <Route path="/services" element={<Services />} />
         <Route path="/services/:slug" element={<ServiceDetails />} />
         <Route path="/testimonials" element={<Testimonials />} />
+        <Route path="/faq" element={<FAQ />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/terms-of-service" element={<TermsOfService />} />
+        <Route path="/cookie-policy" element={<CookiePolicy />} />
 
         {/* Auth Routes */}
         <Route path="/auth" element={<AuthPage />} />

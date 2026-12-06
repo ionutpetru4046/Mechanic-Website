@@ -110,6 +110,15 @@ function NavBar() {
                 </ScrollLink>
               </li>
               <li>
+                <RouterLink
+                  to="/faq"
+                  className="navbar__link"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  FAQ
+                </RouterLink>
+              </li>
+              <li>
                 <ScrollLink
                   to="contact"
                   className="navbar__link"
@@ -159,6 +168,15 @@ function NavBar() {
               </li>
               <li>
                 <RouterLink
+                  to="/faq"
+                  className="navbar__link"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  FAQ
+                </RouterLink>
+              </li>
+              <li>
+                <RouterLink
                   to="/"
                   className="navbar__link"
                   onClick={(e) => handleNavClick('contact', e)}
@@ -173,7 +191,7 @@ function NavBar() {
         <div className="navbar__actions">
           {user ? (
             <RouterLink
-              to="/dashboard"
+              to={user.role === 'admin' ? '/admin' : '/dashboard'}
               className="navbar__cta"
               onClick={() => setIsMenuOpen(false)}
             >
