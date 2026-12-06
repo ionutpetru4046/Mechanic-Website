@@ -1,14 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import API from '../api/api';
 import './MyBookings.css';
-
-const statusStyles = {
-  pending: { background: '#f8faf5', color: '#b45309' },
-  confirmed: { background: '#ecfdf5', color: '#0f766e' },
-  completed: { background: '#eff6ff', color: '#1d4ed8' },
-  cancelled: { background: '#fef2f2', color: '#b91c1c' },
-};
 
 const formatStatus = (status) => {
   if (!status) return 'Pending';
@@ -30,7 +23,7 @@ const MyBookings = () => {
 
   const navigate = useNavigate();
 
-  const fetchBookings = async () => {
+  const fetchBookings = useCallback(async () => {
     setLoading(true);
     try {
       const res = await API.get('/bookings');
@@ -50,14 +43,15 @@ const MyBookings = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [navigate]);
 
   useEffect(() => {
     fetchBookings();
-  }, []);
+  }, [fetchBookings]);
 
   const handleDelete = async (id) => {
-    if (!window.confirm('Are you sure you want to cancel this booking?')) return;
+    if (!window.confirm('Are you sure you want to cancel this booking?'))
+      return;
     setActionLoading(true);
     try {
       await API.delete(`/bookings/${id}`);
@@ -212,18 +206,7 @@ const MyBookings = () => {
                   </p>
                   <p>
                     <strong>Status:</strong>{' '}
-                    <span
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.35rem',
-                        padding: '0.28rem 0.65rem',
-                        borderRadius: '999px',
-                        fontSize: '0.86rem',
-                        fontWeight: 700,
-                        ...statusStyles[statusKey],
-                      }}
-                    >
+                    <span className={`status-badge status-${statusKey}`}>
                       {formatStatus(booking.status)}
                     </span>
                   </p>

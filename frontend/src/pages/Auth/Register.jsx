@@ -7,17 +7,25 @@ import styles from './AuthForm.module.css';
 const Register = () => {
   const [form, setForm] = useState({ name: '', email: '', password: '' });
   const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+
   const navigate = useNavigate();
   const location = useLocation();
   const { login } = useAuth();
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
+    if (error) setError('');
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (isLoading) return;
+
     setError('');
+    setIsLoading(true);
 
     try {
       const res = await API.post('/auth/register', form);
@@ -51,12 +59,18 @@ const Register = () => {
       setError(
         err.response?.data?.message || err.message || 'Registration failed',
       );
+    } finally {
+      setIsLoading(false);
     }
   };
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
-      {error && <p className={styles.error}>{error}</p>}
+      {error && (
+        <p className={styles.error} role="alert">
+          {error}
+        </p>
+      )}
 
       <div className={styles.field}>
         <label htmlFor="name" className={styles.label}>
@@ -67,17 +81,20 @@ const Register = () => {
           className={styles.input}
           type="text"
           name="name"
-          placeholder="Your name"
+          placeholder="Your full name"
           value={form.name}
           onChange={handleChange}
           autoComplete="name"
           required
+          minLength={2}
+          maxLength={80}
+          disabled={isLoading}
         />
       </div>
 
       <div className={styles.field}>
         <label htmlFor="reg-email" className={styles.label}>
-          Email
+          Email address
         </label>
         <input
           id="reg-email"
@@ -89,6 +106,7 @@ const Register = () => {
           onChange={handleChange}
           autoComplete="email"
           required
+          disabled={isLoading}
         />
       </div>
 
@@ -96,21 +114,39 @@ const Register = () => {
         <label htmlFor="reg-password" className={styles.label}>
           Password
         </label>
-        <input
-          id="reg-password"
-          className={styles.input}
-          type="password"
-          name="password"
-          placeholder="••••••••"
-          value={form.password}
-          onChange={handleChange}
-          autoComplete="new-password"
-          required
-        />
+
+        <div className={styles.passwordField}>
+          <input
+            id="reg-password"
+            className={styles.input}
+            type={showPassword ? 'text' : 'password'}
+            name="password"
+            placeholder="Create a password"
+            value={form.password}
+            onChange={handleChange}
+            autoComplete="new-password"
+            required
+            minLength={8}
+            disabled={isLoading}
+          />
+
+          <button
+            type="button"
+            className={styles.passwordToggle}
+            onClick={() => setShowPassword((prev) => !prev)}
+            disabled={isLoading}
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+          >
+            {showPassword ? 'Hide' : 'Show'}
+          </button>
+        </div>
+
+        <span className={styles.helper}>Use at least 8 characters.</span>
       </div>
 
-      <button type="submit" className={styles.submit}>
-        Create account
+      <button type="submit" className={styles.submit} disabled={isLoading}>
+        {isLoading && <span className={styles.spinner} aria-hidden="true" />}
+        {isLoading ? 'Creating account...' : 'Create your account'}
       </button>
     </form>
   );

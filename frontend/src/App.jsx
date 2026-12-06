@@ -9,8 +9,6 @@ import Testimonials from './components/Testimonials';
 import FAQ from './pages/FAQ';
 import Contact from './components/Contact';
 
-import Login from './pages/Auth/Login';
-import Register from './pages/Auth/Register';
 import AuthPage from './pages/Auth/AuthPage';
 
 import Dashboard from './pages/Dashboard';
@@ -44,6 +42,7 @@ function App() {
     '/register',
     '/book-now',
     '/my-bookings',
+    '/profile',
     '/admin',
     '/admin/bookings',
   ];
@@ -70,8 +69,8 @@ function App() {
 
         {/* Auth Routes */}
         <Route path="/auth" element={<AuthPage />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<AuthPage initialMode="login" />} />
+        <Route path="/register" element={<AuthPage initialMode="register" />} />
 
         {/* Protected Routes */}
         <Route element={<PrivateRoute />}>

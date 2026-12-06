@@ -8,16 +8,24 @@ const Login = () => {
   const { login } = useAuth();
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+
   const navigate = useNavigate();
   const location = useLocation();
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
+    if (error) setError('');
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (isLoading) return;
+
     setError('');
+    setIsLoading(true);
 
     try {
       const res = await API.post('/auth/login', form);
@@ -55,16 +63,22 @@ const Login = () => {
     } catch (err) {
       console.error('Login error:', err);
       setError(err.response?.data?.message || err.message || 'Login failed');
+    } finally {
+      setIsLoading(false);
     }
   };
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
-      {error && <p className={styles.error}>{error}</p>}
+      {error && (
+        <p className={styles.error} role="alert">
+          {error}
+        </p>
+      )}
 
       <div className={styles.field}>
         <label htmlFor="email" className={styles.label}>
-          Email
+          Email address
         </label>
         <input
           id="email"
@@ -76,6 +90,7 @@ const Login = () => {
           onChange={handleChange}
           required
           autoComplete="email"
+          disabled={isLoading}
         />
       </div>
 
@@ -83,21 +98,36 @@ const Login = () => {
         <label htmlFor="password" className={styles.label}>
           Password
         </label>
-        <input
-          id="password"
-          className={styles.input}
-          type="password"
-          name="password"
-          placeholder="••••••••"
-          value={form.password}
-          onChange={handleChange}
-          required
-          autoComplete="current-password"
-        />
+
+        <div className={styles.passwordField}>
+          <input
+            id="password"
+            className={styles.input}
+            type={showPassword ? 'text' : 'password'}
+            name="password"
+            placeholder="Enter your password"
+            value={form.password}
+            onChange={handleChange}
+            required
+            autoComplete="current-password"
+            disabled={isLoading}
+          />
+
+          <button
+            type="button"
+            className={styles.passwordToggle}
+            onClick={() => setShowPassword((prev) => !prev)}
+            disabled={isLoading}
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+          >
+            {showPassword ? 'Hide' : 'Show'}
+          </button>
+        </div>
       </div>
 
-      <button type="submit" className={styles.submit}>
-        Sign in
+      <button type="submit" className={styles.submit} disabled={isLoading}>
+        {isLoading && <span className={styles.spinner} aria-hidden="true" />}
+        {isLoading ? 'Signing in...' : 'Sign in to your account'}
       </button>
     </form>
   );

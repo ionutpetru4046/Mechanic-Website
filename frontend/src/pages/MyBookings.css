@@ -1,526 +1,465 @@
-/* --- Modern Mechanic Website Booking Styles --- */
-
-/* 1. Base Theme Variables (mechanic/blue/silver vibes, UI/UX modernity) */
-:root {
-  --color-primary: #1662dd;
-  --color-primary-dark: #174ea6;
-  --color-accent: #ffb600;
-  --color-success: #17b978;
-  --color-danger: #ff4d4f;
-  --color-bg: #f6f9fc;
-  --color-surface: #fff;
-  --color-card-shadow: 0 6px 32px 0 rgba(22, 98, 221, 0.09);
-  --color-shadow-hover: 0 8px 32px 0 rgba(22, 98, 221, 0.14);
-  --color-border: #e1e8ef;
-  --radius-xs: 8px;
-  --radius-sm: 14px;
-  --radius-lg: 20px;
-  --transition-main: 0.28s cubic-bezier(.4,0,.2,1);
-  --font-main: 'Inter', 'Segoe UI', 'Roboto', Arial, sans-serif;
-  --font-title: 'Montserrat', 'Segoe UI', Arial, sans-serif;
-  --mechanic-gradient: linear-gradient(115deg, #1662dd 0%, #2575fc 45%, #4ca1af 100%);
-  --danger-gradient: linear-gradient(90deg,#ff5858 0%,#fccb90 100%);
-  --success-gradient: linear-gradient(90deg,#17b978 0%,#43e97b 100%);
-  --bg-glass: rgba(255,255,255,.93);
-  --bg-dark-glass: rgba(40,54,73,0.90);
-  --input-bg: #f3f6fa;
-  --input-bg-dark: #232f45;
-}
-
-/* 2. Responsive Glassmorphic Main Container */
 .bookings-container {
-  max-width: 900px;
-  width: 100%;
-  margin: 2.5rem auto;
-  background: var(--bg-glass);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--color-card-shadow);
-  padding: 2.25rem 2rem;
-  font-family: var(--font-main);
-  color: #1d2736;
-  border: 1.5px solid var(--color-border);
   position: relative;
-  transition: box-shadow var(--transition-main), background var(--transition-main);
-  animation: bookings-in 0.65s cubic-bezier(.4,0,.2,1);
-  overflow: visible;
+  isolation: isolate;
+  width: min(100% - 3rem, 1040px);
+  margin: clamp(2rem, 5vw, 4.5rem) auto;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  overflow: hidden;
+  color: var(--color-text);
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(197, 161, 91, 0.09),
+      transparent 42%
+    ),
+    var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-lg);
+  animation: bookings-in 0.5s ease both;
 }
+
 @keyframes bookings-in {
-  0% { opacity:0; transform: scale(.97) translateY(32px);}
-  100% { opacity:1; transform: scale(1) translateY(0);}
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
+
 .bookings-container::before {
   content: '';
   position: absolute;
-  z-index: 0;
-  left: 15%;
-  top: -80px;
+  z-index: -1;
+  top: -110px;
+  right: -90px;
   width: 300px;
-  height: 180px;
-  background: radial-gradient(circle, #1662dd33 25%, transparent 90%);
-  filter: blur(4px);
-}
-.bookings-container::after {
-  content: '';
-  position: absolute;
-  z-index: 0;
-  right: 12%;
-  bottom: -60px;
-  width: 220px;
-  height: 120px;
-  background: radial-gradient(circle, #ffb60022 18%, transparent 86%);
-  filter: blur(3px);
+  height: 260px;
+  background: radial-gradient(
+    circle,
+    rgba(197, 161, 91, 0.12),
+    transparent 70%
+  );
+  pointer-events: none;
 }
 
-/* 3. Gradient/Metallic Heading */
 .heading {
-  font-family: var(--font-title);
+  margin: 0 0 2.2rem;
+  color: var(--color-text);
   font-size: clamp(2rem, 4vw, 2.8rem);
-  font-weight: 900;
-  letter-spacing: -0.015em;
+  font-weight: 800;
+  letter-spacing: -0.045em;
   text-align: center;
-  margin-bottom: 2.2rem;
-  color: #1867c0;
-  background: var(--mechanic-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  position: relative;
-  z-index: 1;
-}
-.heading::after {
-  content: "";
-  display: block;
-  margin: 0.8rem auto 0;
-  width: 50px;
-  height: 4.5px;
-  border-radius: 2px;
-  background: var(--color-accent);
 }
 
-/* 4. Modern Back Button w/Icon */
-.btn-back {
-  background: var(--mechanic-gradient);
-  color: #fff;
-  font-weight: 600;
-  font-size: 1.08rem;
-  border: none;
-  border-radius: var(--radius-xs);
-  padding: 0.85rem 1.6rem;
-  margin-bottom: 1.4rem;
-  box-shadow: 0 2px 12px rgba(22,98,221,0.09);
-  cursor: pointer;
+.heading::after {
+  content: '';
+  display: block;
+  width: 52px;
+  height: 3px;
+  margin: 1rem auto 0;
+  border-radius: 10px;
+  background: var(--color-primary);
+}
+
+.btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  transition: background var(--transition-main), box-shadow var(--transition-main), transform var(--transition-main);
-  position: relative;
-  z-index: 1;
-  overflow: hidden;
-  outline: none;
-}
-.btn-back::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 0; width:100%; height:100%;
-  background: linear-gradient(120deg, #ffb60022 30%, transparent 100%);
-  opacity: 0;
-  transition: opacity var(--transition-main);
-  z-index: 0;
-}
-.btn-back:hover::before {
-  opacity: 0.7;
-}
-.btn-back:active {
-  transform: translateY(1.5px) scale(.98);
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
 }
 
-.btn-back svg, .btn-back .icon {
-  width: 1.25em;
-  height: 1.25em;
-  vertical-align: -0.1em;
-  color: #ffe07c;
+.btn:disabled,
+.booking-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
 }
 
-/* 5. Error message */
+.btn-back {
+  margin-bottom: 1.6rem;
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.035);
+  border-color: var(--color-border);
+}
+
+.btn-back:hover:not(:disabled) {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  color: #17140e;
+  background: var(--color-primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  color: var(--color-text);
+  background: transparent;
+  border-color: var(--color-border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
 .error-message {
-  background: var(--danger-gradient);
-  color: #b60023;
-  font-weight: 650;
-  padding: 1.2rem 1.3rem;
-  border-radius: var(--radius-sm);
-  margin-bottom: 1.35rem;
-  text-align: center;
-  border: 1.7px solid #ffb6b3;
-  box-shadow: 0 3px 16px #fccb9012;
-  font-size: 1rem;
-  animation: error-shake 0.42s cubic-bezier(.5,0,.5,1.2);
-}
-@keyframes error-shake {
-  0%,100% { transform: translateX(0);}
-  20% { transform: translateX(-8px);}
-  45% { transform: translateX(8px);}
-  70% { transform: translateX(-7px);}
+  padding: 1rem 1.2rem;
+  margin: 0 0 1.5rem;
+  color: #ffb4b4;
+  background: rgba(220, 65, 65, 0.1);
+  border: 1px solid rgba(220, 65, 65, 0.3);
+  border-radius: 12px;
+  line-height: 1.6;
 }
 
 .no-bookings {
+  padding: 3rem 1.5rem;
+  color: var(--color-text-muted);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px dashed var(--color-border);
+  border-radius: 16px;
   text-align: center;
-  font-size: 1.15rem;
-  color: #b0b8c8;
-  background: #f5f8ff;
-  border-radius: var(--radius-sm);
-  padding: 2.2rem 0.8rem;
-  font-weight: 500;
-  margin-bottom: 1rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
 }
 
-/* 6. Bookings list and card (modern, mechanic) */
 .bookings-list {
-  list-style: none;
+  display: grid;
+  gap: 1rem;
   padding: 0;
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.15rem;
+  list-style: none;
 }
 
 .booking-card {
-  display: flex;
-  flex-direction: row;
-  gap: 2rem;
-  border-radius: var(--radius-sm);
-  border: 1.5px solid var(--color-border);
-  background: var(--color-surface);
-  box-shadow: var(--color-card-shadow);
-  transition: box-shadow var(--transition-main), border var(--transition-main), transform var(--transition-main);
-  padding: 1.7rem 2rem 1.2rem 1.4rem;
-  align-items: flex-start;
   position: relative;
-  z-index: 1;
-  overflow: visible;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.6rem;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease;
 }
+
 .booking-card:hover {
-  border: 1.7px solid var(--color-primary);
-  box-shadow: var(--color-shadow-hover);
-  transform: translateY(-4px) scale(1.012);
+  background: rgba(197, 161, 91, 0.035);
+  border-color: rgba(197, 161, 91, 0.5);
+  transform: translateY(-2px);
 }
-.booking-card::before {
-  content: "";
-  display: block;
-  position: absolute;
-  left: -1.2rem; top: 50%;
-  transform: translateY(-50%);
-  width: 8px;
-  height: 60%;
-  border-radius: 6px;
-  background: var(--mechanic-gradient);
-  opacity: 0.11;
-  z-index: 0;
-}
+
 .booking-info {
-  flex: 3 1 0;
+  flex: 1;
   min-width: 0;
-  z-index: 1;
 }
+
 .booking-info p {
-  margin: 0.15rem 0 0.45rem 0;
-  font-size: 1rem;
-  color: #2e3851;
-  line-height: 1.6;
-  word-break: break-word;
+  margin: 0 0 0.75rem;
+  color: var(--color-text-secondary);
+  font-size: 0.96rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
 }
+
+.booking-info p:last-child {
+  margin-bottom: 0;
+}
+
 .booking-info p strong {
-  color: #174ea6;
+  display: inline-block;
+  min-width: 76px;
+  color: var(--color-text);
   font-weight: 700;
 }
 
-/* Booking Card Actions (flex, modern, mechanic theme) */
 .booking-actions {
   display: flex;
+  flex: 0 0 auto;
   flex-direction: column;
-  gap: .55rem;
-  flex: 1 0 100px;
-  align-items: flex-end;
-  min-width: 140px;
+  gap: 0.65rem;
+  min-width: 112px;
 }
 
-/* Action Buttons Styling */
 .booking-actions button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: .38em;
-  min-width: 110px;
-  font-family: inherit;
-  padding: 0.69em 1.18em;
+  min-height: 43px;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 0.9rem;
   font-weight: 700;
-  font-size: 0.99rem;
-  border-radius: var(--radius-xs);
-  border: none;
   cursor: pointer;
-  outline: none;
-  background: #f4f7fa;
-  color: #194063;
-  position: relative;
-  box-shadow: 0 1px 8px #1662dd18;
-  transition: background var(--transition-main), color var(--transition-main), transform var(--transition-main), box-shadow var(--transition-main);
-  overflow: hidden;
-}
-.booking-actions button:active {
-  transform: scale(0.98);
-}
-.btn-edit {
-  background: var(--success-gradient);
-  color: #fff;
-  box-shadow: 0 3px 13px #17b97818;
-}
-.btn-edit:hover {
-  background: linear-gradient(90deg,#43e97b 0%,#38f9d7 100%);
-}
-.btn-delete {
-  background: var(--danger-gradient);
-  color: #fff;
-  box-shadow: 0 3px 13px #ff4d4f28;
-}
-.btn-delete:hover {
-  background: linear-gradient(90deg,#fccb90 0%,#ff5858 100%);
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
 }
 
-/* 7. Edit Form (glass card look) */
+.booking-actions button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn-edit {
+  color: #17140e;
+  background: var(--color-primary);
+}
+
+.btn-edit:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.btn-delete {
+  color: #ffaaaa;
+  background: rgba(220, 65, 65, 0.08);
+  border-color: rgba(220, 65, 65, 0.25);
+}
+
+.btn-delete:hover:not(:disabled) {
+  color: #fff;
+  background: rgba(220, 65, 65, 0.2);
+  border-color: rgba(220, 65, 65, 0.5);
+}
+
 .edit-form {
-  background: var(--bg-glass);
-  border: 1.5px solid var(--color-primary);
-  border-radius: var(--radius-lg);
-  padding: 2rem 1.2rem;
-  margin-bottom: 1.7rem;
-  box-shadow: 0 7px 32px #1662dd17;
-  animation: edit-slide-in 0.45s cubic-bezier(.32,.78,.59,1.25);
   position: relative;
-  z-index: 10;
+  padding: clamp(1.3rem, 3vw, 2rem);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  animation: bookings-in 0.3s ease both;
 }
-@keyframes edit-slide-in {
-  from { opacity:0; transform: translateY(-23px);}
-  to   { opacity:1; transform: translateY(0);}
-}
+
 .edit-form h3 {
-  font-family: var(--font-title);
-  margin-bottom: 1.25rem;
+  margin: 0 0 1.7rem;
+  color: var(--color-text);
   font-size: 1.45rem;
-  font-weight: 800;
-  color: #1b3556;
-  background: var(--mechanic-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  font-weight: 750;
+  letter-spacing: -0.025em;
 }
 
 .form-label {
   display: block;
-  font-weight: 700;
-  margin-bottom: 0.8rem;
-  font-size: 1rem;
-  color: #194063;
+  margin-bottom: 1.2rem;
+  color: var(--color-text-secondary);
+  font-size: 0.92rem;
+  font-weight: 650;
 }
+
 .form-input,
 .form-textarea {
+  display: block;
   width: 100%;
-  padding: 1.05rem 1rem;
-  background: var(--input-bg);
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-xs);
-  margin-bottom: 1.05rem;
-  font-size: 1rem;
-  font-family: inherit;
-  color: #27354c;
-  transition: border var(--transition-main), background var(--transition-main);
-  box-sizing: border-box;
+  min-height: 50px;
+  margin-top: 0.55rem;
+  padding: 0.85rem 1rem;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.96rem;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
 }
+
 .form-input:focus,
 .form-textarea:focus {
   outline: none;
-  border: 1.6px solid var(--color-primary);
-  background: #fff;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(197, 161, 91, 0.13);
 }
 
-/* Textarea adjustments */
+.form-input:disabled,
+.form-textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .form-textarea {
-  min-height: 90px;
+  min-height: 110px;
   resize: vertical;
 }
 
-/* Form Buttons Group (flex, responsive) */
 .form-buttons {
   display: flex;
-  gap: 1rem;
   flex-wrap: wrap;
-  margin-top: 1rem;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
 }
 
-/* Modern Button for forms */
-.btn {
-  padding: 0.88rem 2.1rem;
-  font-family: inherit;
-  font-weight: 800;
-  font-size: 1rem;
-  border-radius: var(--radius-xs);
-  border: none;
-  cursor: pointer;
-  transition: background var(--transition-main),color var(--transition-main),transform var(--transition-main), box-shadow var(--transition-main);
-  box-shadow: 0 2px 10px #1662dd13;
-  position: relative;
-  min-width: 130px;
-  margin-bottom: 0;
-  background: var(--mechanic-gradient);
-  color: #fff;
-  z-index: 1;
-}
-.btn-primary {
-  background: var(--mechanic-gradient);
-  color: #fff;
-}
-.btn-primary:hover {
-  background: linear-gradient(115deg,#1867c0 0%,#48c6ef 100%);
-  color: #ffe07c;
-}
-.btn-secondary {
-  background: #d8e3ef;
-  color: #184474;
-  font-weight: 700;
-}
-.btn-secondary:hover {
-  background: #b1bdd0;
-  color: #174ea6;
+button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
 }
 
-/* 8. RESPONSIVE DESIGN */
-/* Tablet */
-@media (max-width: 1000px) {
-  .bookings-container { max-width: 98vw; padding: 2rem 1.5rem;}
-  .booking-card { gap: 1.1rem; padding: 1.2rem 1.1rem;}
-}
-@media (max-width: 760px) {
-  .bookings-container { padding: 1.3rem 0.5rem;}
-  .heading { font-size: 1.7rem; }
+@media (max-width: 700px) {
+  .bookings-container {
+    width: min(100% - 2rem, 1040px);
+    padding: 1.5rem;
+    border-radius: 18px;
+  }
+
   .booking-card {
     flex-direction: column;
-    gap: 0.9rem;
-    padding: 1.1rem 1rem;
-    align-items: stretch;
+    gap: 1.2rem;
+    padding: 1.25rem;
   }
+
   .booking-actions {
+    width: 100%;
     flex-direction: row;
-    justify-content: flex-start;
     min-width: 0;
-    margin-top: 0.55rem;
-    gap: 0.7rem;
   }
+
   .booking-actions button {
-    min-width: 85px;
-    font-size: 0.92rem;
-    padding: 0.62em 1em;
+    flex: 1;
   }
-  .btn-back {
-    padding: .82rem 1.1rem;
-    font-size: .98rem;
-  }
-  .edit-form { padding: 1.1rem 0.7rem;}
-  .form-input,
-  .form-textarea { padding: .95rem 0.8rem;}
-  .btn { font-size: .97rem; padding: .9rem 1.4rem;}
 }
-@media (max-width: 600px) {
-  .bookings-container { border-radius: var(--radius-sm);}
-  .heading {font-size: 1.25rem;}
-  .btn-back { font-size: 0.95rem; padding: .9rem 1.1rem; margin-bottom: 1.05rem;}
-  .booking-card { padding: 1rem 0.7rem;}
-  .booking-info p { font-size: 0.98rem;}
-  .form-label, .form-input, .form-textarea { font-size: .98rem;}
-}
+
 @media (max-width: 430px) {
-  .bookings-container { margin: .7rem; padding: .8rem 0.2rem;}
-  .heading {font-size: 1.04rem;}
-  .edit-form { padding: .66rem 0.18rem;}
-  .btn, .btn-back, .booking-actions button {font-size: 0.88rem;}
-}
-
-/* Touch targets & prevent iOS zoom on form fields */
-@media (hover: none) and (pointer: coarse) {
-  .btn, .btn-back, .booking-actions button { min-height: 44px;}
-  .form-input, .form-textarea { font-size: 16px;}
-}
-
-/* Accessibility: Reduce Motion */
-@media (prefers-reduced-motion: reduce) {
-  *, *:before, *:after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* Dark Mode */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #1c2432;
-    --color-surface: #232f45;
-    --color-border: #27354c;
-    --bg-glass: var(--bg-dark-glass);
-    --input-bg: #1a202c;
-  }
   .bookings-container {
-    background: var(--bg-dark-glass);
-    color: #e3eaff;
-    border-color: #233453;
+    width: calc(100% - 1.25rem);
+    margin: 1rem auto;
+    padding: 1.1rem;
   }
-  .heading { color: #a6c1ee; }
-  .heading::after { background: #256fff;}
-  .error-message {
-    background: linear-gradient(135deg, #412626 0%, #ff4d4f33 100%);
-    color: #ffe2e7;
-    border-color: #ffb3b3;
+
+  .heading {
+    font-size: 1.8rem;
+    margin-bottom: 1.7rem;
   }
-  .no-bookings {
-    background: #23345350;
-    color: #b3c7e6;
+
+  .btn-back {
+    width: 100%;
   }
+
   .booking-card {
-    background: #233453;
-    box-shadow: 0 6px 32px 0 #11588629;
-    border: 1.5px solid #1b2c42;
+    padding: 1rem;
   }
-  .booking-card:hover {
-    border: 1.7px solid #3379dc;
+
+  .booking-info p {
+    font-size: 0.91rem;
   }
-  .booking-info p { color: #e5eaf6;}
-  .booking-info p strong { color: #a0cfff;}
-  .edit-form {
-    background: #1e293b;
-    border-color: #3379dc;
+
+  .booking-info p strong {
+    min-width: 68px;
   }
-  .edit-form h3 { color: #a6c1ee;}
-  .form-label, .form-input, .form-textarea { color: #d5e7ff;}
+
+  .booking-actions {
+    gap: 0.55rem;
+  }
+
+  .booking-actions button {
+    padding: 0.7rem 0.5rem;
+    font-size: 0.84rem;
+  }
+
+  .form-buttons {
+    flex-direction: column;
+  }
+
+  .form-buttons .btn {
+    width: 100%;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .btn,
+  .booking-actions button {
+    min-height: 46px;
+  }
+
   .form-input,
   .form-textarea {
-    background: #1a2232;
-    border-color: #234258;
-    color: #d5e7ff;
-  }
-  .form-input:focus,
-  .form-textarea:focus {
-    border-color: #22afef;
-    background: #1a233355;
-  }
-  .btn, .btn-back, .booking-actions button {
-    color: #fff;
-    background: var(--mechanic-gradient);
-    box-shadow: 0 2px 10px #11477a65;
-  }
-  .btn-secondary {
-    background: #485a77;
-    color: #fffbe8;
+    font-size: 16px;
   }
 }
-  
-/* Misc: Smoother scroll for all */
-* { -webkit-overflow-scrolling: touch; box-sizing: border-box;}
+
+@media (prefers-reduced-motion: reduce) {
+  .bookings-container,
+  .booking-card,
+  .edit-form,
+  .btn,
+  .booking-actions button {
+    animation: none;
+    transition: none;
+  }
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 750;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+}
+
+.status-badge::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-pending {
+  color: #e8bd70;
+  background: rgba(232, 189, 112, 0.1);
+  border-color: rgba(232, 189, 112, 0.25);
+}
+
+.status-confirmed {
+  color: #72d6a0;
+  background: rgba(114, 214, 160, 0.1);
+  border-color: rgba(114, 214, 160, 0.25);
+}
+
+.status-completed {
+  color: #8ebaff;
+  background: rgba(142, 186, 255, 0.1);
+  border-color: rgba(142, 186, 255, 0.25);
+}
+
+.status-cancelled {
+  color: #ff9292;
+  background: rgba(255, 146, 146, 0.1);
+  border-color: rgba(255, 146, 146, 0.25);
+}
