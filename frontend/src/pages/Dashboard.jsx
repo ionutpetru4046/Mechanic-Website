@@ -178,7 +178,11 @@ function Dashboard() {
             </div>
             <div className={styles.statContent}>
               <h3 className={styles.statNumber}>
-                {bookings.filter((b) => b.status?.toLowerCase() === 'completed').length}
+                {
+                  bookings.filter(
+                    (b) => b.status?.toLowerCase() === 'completed',
+                  ).length
+                }
               </h3>
               <p className={styles.statLabel}>Completed</p>
             </div>
